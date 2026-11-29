@@ -555,16 +555,22 @@
                                     @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                                 </div>
                                 
-                                <!-- ✅ BAGIAN YANG DIUBAH: Sekarang support image + dokumen -->
+                                <!-- ATTACHMENT BUTTON + PREVIEW -->
                                 <div>
-                                    <label class="block text-sm font-medium mb-1">Attachments (Images & Files)</label>
-                                    <input type="file" 
-                                        wire:model="files"
-                                        multiple
-                                        accept="image/*,.pdf,.doc,.docx,.xls,.xlsx"
-                                        class="w-full px-3 py-2 border rounded-lg dark:bg-zinc-800 dark:border-zinc-700 focus:ring-2 focus:ring-blue-500 transition-all">
-                                    @error('files.*') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    
+                                    <label class="block text-sm font-medium mb-1">Attachments</label>
+
+                                    <flux:button type="button"
+                                        variant="primary"
+                                        icon="paper-clip"
+                                        wire:click="openAttachmentModal"
+                                        class="bg-blue-600 hover:bg-blue-700">
+                                        Attachment (Images & Files)
+                                    </flux:button>
+
+                                    @error('files') <span class="text-red-500 text-sm block mt-1">{{ $message }}</span> @enderror
+                                    @error('files.*') <span class="text-red-500 text-sm block mt-1">{{ $message }}</span> @enderror
+
+                                    {{-- Preview file upload biasa (additional) --}}
                                     @if($tempFiles)
                                         <div class="mt-2 flex flex-wrap gap-2">
                                             @foreach($tempFiles as $index => $file)
@@ -575,11 +581,9 @@
                                                     @endphp
 
                                                     @if($isImage)
-                                                        {{-- Preview untuk gambar --}}
                                                         <img src="{{ $file->temporaryUrl() }}" 
                                                             class="w-20 h-20 object-cover rounded-lg shadow-md border border-gray-200 dark:border-zinc-600">
                                                     @else
-                                                        {{-- Preview untuk file non-image --}}
                                                         <div class="w-20 h-20 bg-gray-100 dark:bg-zinc-800 rounded-lg flex flex-col items-center justify-center border border-gray-200 dark:border-zinc-600 shadow-md">
                                                             <svg class="w-8 h-8 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
@@ -597,7 +601,31 @@
                                             @endforeach
                                         </div>
                                     @endif
-                                    <p class="text-xs text-zinc-500 mt-1">You can upload images, PDF, DOC, DOCX, XLS, XLSX (max 10MB each)</p>
+
+                                    {{-- Preview file Excel hasil generate dari copy-paste register --}}
+                                    @if($generatedRegisterFile)
+                                        <div class="mt-2 flex flex-wrap gap-2">
+                                            <div class="relative group">
+                                                <a href="{{ Storage::url($generatedRegisterFile) }}" target="_blank"
+                                                   class="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-lg flex flex-col items-center justify-center border border-green-300 dark:border-green-700 shadow-md hover:opacity-80 transition">
+                                                    <svg class="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7-4h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                                    </svg>
+                                                    <span class="text-[10px] text-green-700 dark:text-green-300 mt-1 font-semibold uppercase">XLSX</span>
+                                                </a>
+                                                <button type="button"
+                                                        wire:click="removeGeneratedRegisterFile"
+                                                        class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600 shadow-md">
+                                                    ×
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <p class="text-xs text-green-600 dark:text-green-400 mt-1">
+                                            ✅ <strong>{{ $generatedRegisterTitle }}</strong> — file Excel siap didownload.
+                                        </p>
+                                    @endif
+
+                                    <p class="text-xs text-zinc-500 mt-1">Upload images/PDF/DOC/XLSX, atau buat file Excel register dari data copy-paste.</p>
                                 </div>
                             </div>
                         @endif
@@ -656,7 +684,7 @@
                             </div>
                         @endif
 
-                    <!-- Navigation Buttons - MODIFIKASI INI -->
+                        <!-- Navigation Buttons -->
                         <div class="flex justify-between mt-6 pt-4 border-t dark:border-zinc-700">
                             @if($currentStep > 1)
                                 <button type="button" 
@@ -741,6 +769,201 @@
     </div>
     @endif
 
+    <!-- MODAL ATTACHMENT TYPE -->
+    @if($showAttachmentModal)
+    <div x-data="{ open: true }"
+         x-show="open"
+         @keydown.escape.window="open = false; $wire.closeAttachmentModal()"
+         x-cloak>
+
+        <!-- Backdrop dinaikkan ke z-50 agar menutupi Modal Create (z-50) -->
+        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 transition-opacity" @click="open = false; $wire.closeAttachmentModal()"></div>
+
+        <!-- Konten Modal dinaikkan ke z-[60] agar berada di atas backdrop -->
+        <div class="fixed inset-0 z-[60] flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-2xl w-full max-w-2xl my-8 border border-zinc-200 dark:border-zinc-800">
+
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            Pilih Tipe Attachment
+                        </h2>
+                        <button @click="open = false; $wire.closeAttachmentModal()" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    @if($attachmentType === '')
+                        {{-- Pilih Tipe --}}
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button"
+                                    wire:click="selectAttachmentType('register_new')"
+                                    class="p-4 border-2 border-gray-300 dark:border-zinc-700 rounded-lg hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition text-center">
+                                <svg class="w-10 h-10 mx-auto text-blue-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/>
+                                </svg>
+                                <div class="font-semibold text-sm">Register ID Card<br>New Employee</div>
+                            </button>
+
+                            <button type="button"
+                                    wire:click="selectAttachmentType('register_ojt')"
+                                    class="p-4 border-2 border-gray-300 dark:border-zinc-700 rounded-lg hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-900/20 transition text-center">
+                                <svg class="w-10 h-10 mx-auto text-green-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/>
+                                </svg>
+                                <div class="font-semibold text-sm">Register ID Card<br>OJT</div>
+                            </button>
+
+                            <button type="button"
+                                    wire:click="selectAttachmentType('additional')"
+                                    class="p-4 border-2 border-gray-300 dark:border-zinc-700 rounded-lg hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition text-center">
+                                <svg class="w-10 h-10 mx-auto text-purple-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                                </svg>
+                                <div class="font-semibold text-sm">Additional<br>File</div>
+                            </button>
+                        </div>
+                    @endif
+
+                    @if($attachmentType === 'register_new' || $attachmentType === 'register_ojt')
+                        {{-- Copy-Paste Register --}}
+                        <div class="space-y-3 flex flex-col"> <!-- Tambah flex-col -->
+                            <div class="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800 shrink-0">
+                                <p class="text-sm text-blue-800 dark:text-blue-200">
+                                    <strong>📋 Copy-paste data dari Excel/Sheet Anda.</strong><br>
+                                    Blok kolom NIK, NAME, DEPT di Excel, lalu <strong>Paste (Ctrl+V)</strong> di kolom NIK paling atas. Data akan otomatis terisi ke bawah.
+                                </p>
+                            </div>
+
+                            <!-- 🔴 TAMBAHKAN MAX-HEIGHT DAN OVERFLOW DI SINI -->
+                            <div class="overflow-x-auto overflow-y-auto max-h-[50vh] border border-gray-200 dark:border-zinc-700 rounded-lg">
+                                <table class="w-full border-collapse">
+                                    <thead class="sticky top-0 bg-gray-100 dark:bg-zinc-800 z-10 shadow-sm">
+                                        <tr>
+                                            <th class="px-3 py-2 text-left text-xs font-semibold border-b dark:border-zinc-700">NIK <span class="text-red-500">*</span></th>
+                                            <th class="px-3 py-2 text-left text-xs font-semibold border-b dark:border-zinc-700">NAME <span class="text-red-500">*</span></th>
+                                            <th class="px-3 py-2 text-left text-xs font-semibold border-b dark:border-zinc-700">DEPT <span class="text-red-500">*</span></th>
+                                            <th class="px-3 py-2 text-center text-xs font-semibold w-12 border-b dark:border-zinc-700"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200 dark:divide-zinc-700 bg-white dark:bg-zinc-900">
+                                        @foreach($registerRows as $index => $row)
+                                            <tr class="hover:bg-gray-50 dark:hover:bg-zinc-800/50 transition-colors">
+                                                <td class="p-1">
+                                                    <input type="text"
+                                                           wire:model="registerRows.{{ $index }}.nik"
+                                                           class="w-full px-2 py-1.5 text-sm border rounded dark:bg-zinc-800 dark:border-zinc-700 focus:ring-2 focus:ring-blue-500"
+                                                           placeholder="NIK"
+                                                           @if($index === 0)
+                                                               x-on:paste="
+                                                                   const pasteData = event.clipboardData.getData('text');
+                                                                   if (pasteData.includes('\t') || pasteData.includes('\n')) {
+                                                                       event.preventDefault();
+                                                                       $wire.handlePasteRegister(pasteData, 0);
+                                                                   }
+                                                               "
+                                                           @endif
+                                                    >
+                                                    @error("registerRows.{$index}.nik") <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                                                </td>
+                                                <td class="p-1">
+                                                    <input type="text"
+                                                           wire:model="registerRows.{{ $index }}.name"
+                                                           class="w-full px-2 py-1.5 text-sm border rounded dark:bg-zinc-800 dark:border-zinc-700 focus:ring-2 focus:ring-blue-500"
+                                                           placeholder="NAME">
+                                                    @error("registerRows.{$index}.name") <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                                                </td>
+                                                <td class="p-1">
+                                                    <input type="text"
+                                                           wire:model="registerRows.{{ $index }}.dept"
+                                                           class="w-full px-2 py-1.5 text-sm border rounded dark:bg-zinc-800 dark:border-zinc-700 focus:ring-2 focus:ring-blue-500"
+                                                           placeholder="DEPT">
+                                                    @error("registerRows.{$index}.dept") <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                                                </td>
+                                                <td class="p-1 text-center">
+                                                    <button type="button"
+                                                            wire:click="removeRegisterRow({{ $index }})"
+                                                            class="text-red-500 hover:text-red-700">
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                                        </svg>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="flex items-center gap-3 shrink-0 pt-1">
+                                <button type="button"
+                                        wire:click="addRegisterRow"
+                                        class="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    Tambah Baris
+                                </button>
+                                <span class="text-xs text-zinc-400 italic">
+                                    (Tips: paste langsung dari Excel di kolom NIK baris pertama)
+                                </span>
+                            </div>
+
+                            <div class="flex justify-end gap-2 pt-3 border-t dark:border-zinc-700 shrink-0">
+                                <flux:button type="button" variant="ghost" wire:click="$set('attachmentType', '')">
+                                    ← Back
+                                </flux:button>
+                                <flux:button type="button" variant="primary" wire:click="saveRegisterData" wire:loading.attr="disabled">
+                                    <span wire:loading.remove class="flex items-center gap-1">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                        </svg>
+                                        Generate & Simpan Excel
+                                    </span>
+                                    <span wire:loading>Generating...</span>
+                                </flux:button>
+                            </div>
+                        </div>
+                    @endif
+
+                    @if($attachmentType === 'additional')
+                        {{-- Upload File Bebas --}}
+                        <div class="space-y-3">
+                            <div class="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-800">
+                                <p class="text-sm text-purple-800 dark:text-purple-200">
+                                    Upload file gambar / PDF / DOC / XLSX apa saja (max 10MB per file).
+                                </p>
+                            </div>
+
+                            <input type="file"
+                                   wire:model="files"
+                                   multiple
+                                   accept="image/*,.pdf,.doc,.docx,.xls,.xlsx"
+                                   class="w-full px-3 py-2 border rounded-lg dark:bg-zinc-800 dark:border-zinc-700 focus:ring-2 focus:ring-blue-500">
+                            @error('files.*') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+
+                            <div wire:loading wire:target="files" class="text-xs text-gray-500">
+                                Uploading...
+                            </div>
+
+                            <div class="flex justify-end gap-2 pt-3 border-t dark:border-zinc-700">
+                                <flux:button type="button" variant="ghost" wire:click="$set('attachmentType', '')">
+                                    ← Back
+                                </flux:button>
+                                <flux:button type="button" variant="primary" wire:click="saveAdditionalFiles">
+                                    Simpan
+                                </flux:button>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
+
     <!-- MODAL VIEW TICKET -->
     @if($showViewModal && $selectedTicket)
     <div x-data="{ open: true }" 
@@ -785,9 +1008,23 @@
                                 <h3 class="font-semibold mb-2 text-sm text-gray-600 dark:text-gray-400">Attachments</h3>
                                 <div class="flex flex-wrap gap-2">
                                     @foreach($selectedTicket->file as $file)
-                                        <a href="{{ Storage::url($file) }}" target="_blank" class="block">
-                                            <img src="{{ Storage::url($file) }}" class="w-24 h-24 object-cover rounded-lg hover:opacity-80 transition-opacity">
-                                        </a>
+                                        @php
+                                            $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+                                            $isImg = in_array($ext, ['jpg','jpeg','png','gif','webp','bmp']);
+                                        @endphp
+                                        @if($isImg)
+                                            <a href="{{ Storage::url($file) }}" target="_blank" class="block">
+                                                <img src="{{ Storage::url($file) }}" class="w-24 h-24 object-cover rounded-lg hover:opacity-80 transition-opacity">
+                                            </a>
+                                        @else
+                                            <a href="{{ Storage::url($file) }}" target="_blank" download
+                                               class="w-24 h-24 bg-gray-100 dark:bg-zinc-800 rounded-lg flex flex-col items-center justify-center border border-gray-200 dark:border-zinc-600 hover:opacity-80 transition">
+                                                <svg class="w-8 h-8 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                                </svg>
+                                                <span class="text-xs font-semibold uppercase mt-1">{{ $ext }}</span>
+                                            </a>
+                                        @endif
                                     @endforeach
                                 </div>
                             </div>

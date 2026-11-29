@@ -134,13 +134,15 @@
                 
                 <div x-show="open" x-collapse x-cloak>
                     <div class="pt-2">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <!-- Measurement -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+
                             <!-- Measurement Ohm -->
                             <div class="text-center">
                                 <div class="flex items-center justify-center gap-2 mb-2">
                                     <flux:icon name="beaker" class="w-4 h-4 text-green-600 dark:text-green-400" />
                                     <label class="text-sm font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
-                                        Resistance ( Point To Ground )
+                                        Resistance (Point To Ground)
                                     </label>
                                 </div>
                                 <div class="bg-green-50 dark:bg-green-950/30 rounded-lg p-3">
@@ -149,13 +151,13 @@
                                     </p>
                                 </div>
                             </div>
-                            
+
                             <!-- Measurement Volts -->
                             <div class="text-center">
                                 <div class="flex items-center justify-center gap-2 mb-2">
                                     <flux:icon name="bolt" class="w-4 h-4 text-yellow-600 dark:text-yellow-400" />
                                     <label class="text-sm font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
-                                        Static Voltage ( EOS )
+                                        Static Voltage (EOS)
                                     </label>
                                 </div>
                                 <div class="bg-yellow-50 dark:bg-yellow-950/30 rounded-lg p-3">
@@ -164,19 +166,48 @@
                                     </p>
                                 </div>
                             </div>
-                            
-                            <!-- Frequency -->
-                            <div class="text-center">
-                                <div class="flex items-center justify-center gap-2 mb-2">
-                                    <flux:icon name="calendar" class="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                                    <label class="text-sm font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
-                                        Frequency
-                                    </label>
-                                </div>
-                                <div class="bg-purple-50 dark:bg-purple-950/30 rounded-lg p-3">
-                                    <p class="text-xl font-bold text-purple-700 dark:text-purple-400">
-                                        Monthly
-                                    </p>
+
+                        </div>
+
+                        <!-- Frequency / Start of Shift -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-center gap-2 mb-2">
+                                <flux:icon name="calendar" class="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                                <label class="text-sm font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
+                                    Frequency Daily - Start of Shift
+                                </label>
+                            </div>
+
+                            <div class="bg-purple-50 dark:bg-purple-950/30 rounded-lg p-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+
+                                    <div class="bg-white dark:bg-purple-900/30 rounded-lg p-3">
+                                        <p class="text-sm font-bold text-purple-700 dark:text-purple-400">
+                                            Shift 1
+                                        </p>
+                                        <p class="text-sm font-medium text-purple-600 dark:text-purple-300">
+                                            07:00 - 09:00
+                                        </p>
+                                    </div>
+
+                                    <div class="bg-white dark:bg-purple-900/30 rounded-lg p-3">
+                                        <p class="text-sm font-bold text-purple-700 dark:text-purple-400">
+                                            Shift 2
+                                        </p>
+                                        <p class="text-sm font-medium text-purple-600 dark:text-purple-300">
+                                            15:00 - 17:00
+                                        </p>
+                                    </div>
+
+                                    <div class="bg-white dark:bg-purple-900/30 rounded-lg p-3">
+                                        <p class="text-sm font-bold text-purple-700 dark:text-purple-400">
+                                            Shift 3
+                                        </p>
+                                        <p class="text-sm font-medium text-purple-600 dark:text-purple-300">
+                                            23:00 - 01:00
+                                        </p>
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
@@ -210,7 +241,7 @@
                                     <span class="text-xs text-zinc-500 dark:text-zinc-400">Document Reference</span>
                                 </div>
                                 <code class="text-sm font-mono font-bold text-zinc-800 dark:text-white bg-white dark:bg-zinc-900 px-3 py-1 rounded">
-                                    QR-ADM-22-K024
+                                    QR-ADM-22-K024-01
                                 </code>
                             </div>
                         </div>
@@ -348,10 +379,27 @@
                                     {{ $detail->remarks ?? '-' }}
                                 </td>
                                 <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
-                                    {{ $detail->created_at ? $detail->created_at->format('d M Y') : '-' }}
+                                    @if($detail->created_at)
+                                        {{ $detail->created_at->gte(\Carbon\Carbon::parse('2026-11-18'))
+                                            ? $detail->created_at->format('d M Y H:i')
+                                            : $detail->created_at->format('d M Y') }}
+                                    @else
+                                        -
+                                    @endif
                                 </td>
+
                                 <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
-                                    {{ $detail->next_date ? \Carbon\Carbon::parse($detail->next_date)->format('d M Y') : '-' }}
+                                    @if($detail->next_date)
+                                        @php
+                                            $nextDate = \Carbon\Carbon::parse($detail->next_date);
+                                        @endphp
+
+                                        {{ $nextDate->gte(\Carbon\Carbon::parse('2026-11-18'))
+                                            ? $nextDate->format('d M Y H:i')
+                                            : $nextDate->format('d M Y') }}
+                                    @else
+                                        -
+                                    @endif
                                 </td>
                                 <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
                                     {{ $detail->creator->name ?? 'N/A' }}

@@ -33,7 +33,7 @@ class EquipmentGroundDetail extends Model
     protected $casts = [
         'eg_3_1' => 'boolean',   // ✅ baru
         'eg_3_2' => 'boolean',   // ✅ baru
-        'next_date' => 'date',
+        'next_date' => 'datetime',
     ];
 
     public function equipmentGround()

@@ -324,7 +324,7 @@ class EquipmentGroundDetailManagement extends Component
             'date_until' => $this->printDateUntil,
             'machine_names' => $selectedMachineNames,
             'generated_by' => auth()->user()->name,
-            'generated_at' => Carbon::now()->format('d M Y H:i:s'),
+            'generated_at' => Carbon::now()->format('d M Y'),
         ];
 
         $pdf = Pdf::loadView('livewire.esd.eg.equipment-ground-detail-pdf', $data);

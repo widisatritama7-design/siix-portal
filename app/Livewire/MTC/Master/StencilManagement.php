@@ -318,6 +318,9 @@ class StencilManagement extends Component
         $this->selectedStencilForActivity = MasterStencil::find($id);
         $this->activityPage = 1;
         $this->showActivityModal = true;
+
+        // Dispatch event ke Alpine
+        $this->dispatch('open-modal-activity');
     }
 
     // PERBAIKAN: Method setActivityPage (HARUS ADA untuk pagination)
@@ -331,6 +334,9 @@ class StencilManagement extends Component
         $this->showActivityModal = false;
         $this->selectedStencilForActivity = null;
         $this->activityPage = 1;
+
+        // Dispatch event ke Alpine
+        $this->dispatch('close-modal-activity');
     }
 
     public function removePhoto($index)
@@ -410,17 +416,20 @@ class StencilManagement extends Component
             return collect();
         }
         
-        // Pastikan menggunakan nama class yang benar
+        // Filter hanya minggu ini (Senin s/d Sabtu)
+        $startOfWeek = now()->startOfWeek(); // Senin 00:00
+        $endOfWeek   = now()->startOfWeek()->addDays(5)->endOfDay(); // Sabtu 23:59:59
+        
         $activities = Activity::where(function($query) {
                 $query->where('subject_type', 'App\Models\MTC\Master\MasterStencil')
                     ->orWhere('subject_type', 'App\Models\MasterStencil')
                     ->orWhere('subject_type', 'App\Models\MTC\Master\Jig');
             })
             ->where('subject_id', $this->selectedStencilForActivity->id)
+            ->whereBetween('created_at', [$startOfWeek, $endOfWeek]) // <-- FILTER MINGGU INI
             ->orderBy('created_at', 'desc')
             ->paginate($this->perPageActivities, ['*'], 'page', $this->activityPage);
         
-        // Debug: cek apakah ada data
         \Log::info('Activity count for stencil ID ' . $this->selectedStencilForActivity->id . ': ' . $activities->total());
             
         return $activities;

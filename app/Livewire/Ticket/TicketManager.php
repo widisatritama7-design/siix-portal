@@ -88,6 +88,15 @@ class TicketManager extends Component
 
     public $perPage = 8;
 
+    // ===== ATTACHMENT MODAL (NEW) =====
+    public $showAttachmentModal = false;
+    public $attachmentType = ''; // 'register_new', 'register_ojt', 'additional'
+    public $registerRows = [
+        ['nik' => '', 'name' => '', 'dept' => '']
+    ];
+    public $generatedRegisterFile = null;
+    public $generatedRegisterTitle = null;
+
     protected function rules()
     {
         return [
@@ -406,6 +415,12 @@ class TicketManager extends Component
                 'description' => 'required|min:10',
                 'files.*' => 'nullable|mimes:jpg,jpeg,png,gif,webp,bmp,pdf,doc,docx,xls,xlsx|max:10240',
             ]);
+
+            // Pastikan minimal ada 1 attachment
+            if (empty($this->tempFiles) && empty($this->generatedRegisterFile)) {
+                $this->addError('files', 'Silakan pilih tipe attachment terlebih dahulu (klik tombol Attachments).');
+                return;
+            }
         } elseif ($this->currentStep == 3) {
             $this->validate([
                 'priority' => 'required|in:Low,Medium,Urgent,Critical',
@@ -455,13 +470,18 @@ class TicketManager extends Component
         ]);
 
         try {
-            // Handle file uploads
+            // Handle file uploads (additional files)
             $uploadedFiles = [];
             if (!empty($this->tempFiles)) {
                 foreach ($this->tempFiles as $file) {
                     $path = $file->store('tickets', 'public');
                     $uploadedFiles[] = $path;
                 }
+            }
+
+            // File Excel hasil generate dari register (copy-paste)
+            if ($this->generatedRegisterFile && Storage::disk('public')->exists($this->generatedRegisterFile)) {
+                $uploadedFiles[] = $this->generatedRegisterFile;
             }
 
             $ticket = Ticket::create([
@@ -698,7 +718,6 @@ class TicketManager extends Component
         $this->showTimeline = true;
     }
 
-    // Reset Form
     public function resetForm()
     {
         $this->reset([
@@ -710,6 +729,13 @@ class TicketManager extends Component
         $this->email_user = Auth::user()->email ?? '';
         $this->assigned_role = 'ADMINESD';
         $this->resetValidation();
+
+        // Reset attachment modal state
+        $this->showAttachmentModal = false;
+        $this->attachmentType = '';
+        $this->registerRows = [['nik' => '', 'name' => '', 'dept' => '']];
+        $this->generatedRegisterFile = null;
+        $this->generatedRegisterTitle = null;
     }
 
     // Add this method to your class
@@ -723,7 +749,144 @@ class TicketManager extends Component
         $this->userApprovalFilter = '';
         
         $this->dispatch('notify', message: 'All filters cleared!', type: 'info');
-}
+    }
+
+    // ================= ATTACHMENT MODAL =================
+
+    public function openAttachmentModal()
+    {
+        $this->showAttachmentModal = true;
+        $this->attachmentType = '';
+        $this->resetErrorBag(['registerRows', 'files']);
+        $this->reset('files');
+    }
+
+    public function closeAttachmentModal()
+    {
+        $this->showAttachmentModal = false;
+        $this->attachmentType = '';
+        $this->resetErrorBag(['registerRows', 'files']);
+    }
+
+    public function selectAttachmentType($type)
+    {
+        $this->attachmentType = $type;
+        $this->resetErrorBag(['registerRows', 'files']);
+
+        if (in_array($type, ['register_new', 'register_ojt'])) {
+            if (empty($this->registerRows)) {
+                $this->registerRows = [['nik' => '', 'name' => '', 'dept' => '']];
+            }
+        } else {
+            $this->registerRows = [['nik' => '', 'name' => '', 'dept' => '']];
+        }
+    }
+
+    public function addRegisterRow()
+    {
+        $this->registerRows[] = ['nik' => '', 'name' => '', 'dept' => ''];
+    }
+
+    public function removeRegisterRow($index)
+    {
+        unset($this->registerRows[$index]);
+        $this->registerRows = array_values($this->registerRows);
+        if (empty($this->registerRows)) {
+            $this->registerRows = [['nik' => '', 'name' => '', 'dept' => '']];
+        }
+    }
+
+    public function saveRegisterData()
+    {
+        $this->validate([
+            'attachmentType' => 'required|in:register_new,register_ojt',
+            'registerRows.*.nik'  => 'required|string|max:50',
+            'registerRows.*.name' => 'required|string|max:255',
+            'registerRows.*.dept' => 'required|string|max:100',
+        ], [
+            'registerRows.*.nik.required'  => 'NIK wajib diisi.',
+            'registerRows.*.name.required' => 'NAME wajib diisi.',
+            'registerRows.*.dept.required' => 'DEPT wajib diisi.',
+        ]);
+
+        $title = match ($this->attachmentType) {
+            'register_new' => 'Register ID Card New Employee',
+            'register_ojt' => 'Register ID Card OJT',
+            default        => 'Register',
+        };
+
+        $filePath = \App\Helpers\RegisterExcelGenerator::generate(
+            $this->registerRows,
+            $title,
+            $this->ticket_number
+        );
+
+        // Hapus file lama jika ada (regenerate)
+        if ($this->generatedRegisterFile && \Storage::disk('public')->exists($this->generatedRegisterFile)) {
+            \Storage::disk('public')->delete($this->generatedRegisterFile);
+        }
+
+        $this->generatedRegisterFile  = $filePath;
+        $this->generatedRegisterTitle = $title;
+
+        $this->dispatch('notify', message: 'File Excel berhasil di-generate & siap didownload!', type: 'success');
+        $this->closeAttachmentModal();
+    }
+
+    public function removeGeneratedRegisterFile()
+    {
+        if ($this->generatedRegisterFile && \Storage::disk('public')->exists($this->generatedRegisterFile)) {
+            \Storage::disk('public')->delete($this->generatedRegisterFile);
+        }
+        $this->generatedRegisterFile  = null;
+        $this->generatedRegisterTitle = null;
+        $this->dispatch('notify', message: 'File Excel register dihapus.', type: 'info');
+    }
+
+    public function saveAdditionalFiles()
+    {
+        $this->validate([
+            'files.*' => 'nullable|mimes:jpg,jpeg,png,gif,webp,bmp,pdf,doc,docx,xls,xlsx|max:10240',
+        ]);
+
+        $this->closeAttachmentModal();
+    }
+
+    // Method untuk handle paste dari Excel
+    public function handlePasteRegister($pastedData, $startRowIndex = 0)
+    {
+        // Pecah berdasarkan enter (baris baru)
+        $rows = preg_split('/\r\n|\r|\n/', trim($pastedData));
+        
+        // Array sementara untuk menampung hasil paste
+        $newRows = [];
+
+        foreach ($rows as $rowIndex => $row) {
+            if (empty(trim($row))) continue;
+
+            // Pecah berdasarkan Tab (kolom Excel)
+            $cols = explode("\t", $row);
+
+            // Pastikan minimal ada 3 kolom (NIK, NAME, DEPT)
+            $newRows[] = [
+                'nik'  => trim($cols[0] ?? ''),
+                'name' => trim($cols[1] ?? ''),
+                'dept' => trim($cols[2] ?? ''),
+            ];
+        }
+
+        if (count($newRows) > 0) {
+            if ($startRowIndex === 0 && empty(trim($this->registerRows[0]['nik'] ?? '')) && empty(trim($this->registerRows[0]['name'] ?? ''))) {
+                // Jika tabel masih kosong di baris pertama, langsung timpa
+                $this->registerRows = $newRows;
+            } else {
+                // Jika sudah ada isinya, tambahkan ke bawahnya
+                $this->registerRows = array_merge($this->registerRows, $newRows);
+            }
+            
+            $this->dispatch('notify', message: 'Data dari Excel berhasil ditempel!', type: 'success');
+        }
+    }
 
     public function closeModal()
     {
@@ -732,6 +895,7 @@ class TicketManager extends Component
         $this->showViewModal = false;
         $this->showDeleteModal = false;
         $this->showTimeline = false;
+        $this->showAttachmentModal = false;
         $this->selectedTicket = null;
         $this->ticketToDelete = null;
         $this->timelineTicket = null;

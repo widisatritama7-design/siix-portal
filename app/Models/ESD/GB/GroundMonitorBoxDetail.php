@@ -29,7 +29,7 @@ class GroundMonitorBoxDetail extends Model
     protected $casts = [
         'g_3_1' => 'boolean',   // ✅ baru
         'g_3_2' => 'boolean',   // ✅ baru
-        'next_date' => 'date',
+        'next_date' => 'datetime',
     ];
 
     public function groundMonitorBox()

@@ -44,7 +44,7 @@ class WorksurfaceDetail extends Model
         'a4_3' => 'boolean',
         'a4_4' => 'boolean',
         'a4_5' => 'boolean',
-        'next_date' => 'date',
+        'next_date' => 'datetime',
     ];
 
     public static function itemOptions(): array

@@ -266,13 +266,47 @@
                         </div>
                         
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-                            <div class="text-center">
-                                <div class="flex items-center justify-center gap-2 mb-1">
-                                    <flux:icon name="calendar" class="w-3 h-3 text-purple-600 dark:text-purple-400" />
-                                    <label class="text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Frequency</label>
+
+                            <!-- Frequency / Start of Shift -->
+                            <div class="mb-6">
+                                <div class="flex items-center justify-center gap-2 mb-2">
+                                    <flux:icon name="calendar" class="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                                    <label class="text-sm font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
+                                        Frequency Daily - Start of Shift
+                                    </label>
                                 </div>
-                                <div class="bg-purple-50 dark:bg-purple-950/30 rounded-lg py-1.5 px-3 h-full flex items-center justify-center">
-                                    <p class="text-lg font-bold text-purple-700 dark:text-purple-400">Monthly</p>
+
+                                <div class="bg-purple-50 dark:bg-purple-950/30 rounded-lg p-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+
+                                        <div class="bg-white dark:bg-purple-900/30 rounded-lg p-3">
+                                            <p class="text-sm font-bold text-purple-700 dark:text-purple-400">
+                                                Shift 1
+                                            </p>
+                                            <p class="text-sm font-medium text-purple-600 dark:text-purple-300">
+                                                07:00 - 09:00
+                                            </p>
+                                        </div>
+
+                                        <div class="bg-white dark:bg-purple-900/30 rounded-lg p-3">
+                                            <p class="text-sm font-bold text-purple-700 dark:text-purple-400">
+                                                Shift 2
+                                            </p>
+                                            <p class="text-sm font-medium text-purple-600 dark:text-purple-300">
+                                                15:00 - 17:00
+                                            </p>
+                                        </div>
+
+                                        <div class="bg-white dark:bg-purple-900/30 rounded-lg p-3">
+                                            <p class="text-sm font-bold text-purple-700 dark:text-purple-400">
+                                                Shift 3
+                                            </p>
+                                            <p class="text-sm font-medium text-purple-600 dark:text-purple-300">
+                                                23:00 - 01:00
+                                            </p>
+                                        </div>
+
+                                    </div>
                                 </div>
                             </div>
                             
@@ -474,8 +508,26 @@
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300 truncate max-w-[150px]" title="{{ $detail->remarks }}">{{ $detail->remarks ?? '-' }}</td>
-                                <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">{{ $detail->created_at ? $detail->created_at->format('d M Y') : '-' }}</td>
-                                <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">{{ $detail->next_date ? \Carbon\Carbon::parse($detail->next_date)->format('d M Y') : '-' }}</td>
+                                <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
+                                    {{ $detail->created_at
+                                        ? ($detail->created_at->gte(\Carbon\Carbon::parse('2026-11-18'))
+                                            ? $detail->created_at->format('d M Y H:i')
+                                            : $detail->created_at->format('d M Y'))
+                                        : '-' }}
+                                </td>
+
+                                <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
+                                    @if($detail->next_date)
+                                        @php
+                                            $nextDate = \Carbon\Carbon::parse($detail->next_date);
+                                        @endphp
+                                        {{ $nextDate->gte(\Carbon\Carbon::parse('2026-11-18'))
+                                            ? $nextDate->format('d M Y H:i')
+                                            : $nextDate->format('d M Y') }}
+                                    @else
+                                        -
+                                    @endif
+                                </td>
                                 <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">{{ $detail->creator->name ?? 'N/A' }}</td>
                                 <td class="px-4 py-3 text-right">
                                     <div class="flex items-center justify-end gap-1 whitespace-nowrap">

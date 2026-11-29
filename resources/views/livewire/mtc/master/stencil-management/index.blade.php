@@ -52,478 +52,634 @@
         </div>
     </div>
 
-    <!-- Tabs Navigation - Di atas table dan center -->
-    <div class="border-b border-zinc-200 dark:border-zinc-700">
+    <!-- ==================== TABS NAVIGATION (PILL STYLE - NO CARD BG) ==================== -->
+    <div class="w-full">
         <div class="flex justify-center">
-            <div class="flex flex-wrap gap-1">
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+
                 <!-- Use In Line -->
-                <button wire:click="setTab('in_use_with_line')" class="px-4 py-2 text-sm font-medium transition-all duration-200 {{ $activeTab === 'in_use_with_line' ? 'border-b-2 border-emerald-500 text-emerald-600 dark:text-emerald-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200' }}">
-                    <svg class="inline w-4 h-4 mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button wire:click="setTab('in_use_with_line')"
+                    class="group inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+                    {{ $activeTab === 'in_use_with_line'
+                        ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 ring-1 ring-emerald-400'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:text-emerald-600 dark:hover:text-emerald-400' }}">
+                    <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                     </svg>
-                    Use In Line
-                    <span class="ml-2 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'in_use_with_line' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-gray-400' }}">
+                    <span>Use In Line</span>
+                    <span class="px-2 py-0.5 text-[11px] font-bold rounded-full transition-colors
+                        {{ $activeTab === 'in_use_with_line'
+                            ? 'bg-white/25 text-white'
+                            : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 group-hover:bg-emerald-100 group-hover:text-emerald-700' }}">
                         {{ $tabCounts['in_use_with_line'] ?? 0 }}
                     </span>
                 </button>
 
                 <!-- Prepared -->
-                <button wire:click="setTab('prepared')" class="px-4 py-2 text-sm font-medium transition-all duration-200 {{ $activeTab === 'prepared' ? 'border-b-2 border-blue-500 text-blue-600 dark:text-blue-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200' }}">
-                    <svg class="inline w-4 h-4 mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button wire:click="setTab('prepared')"
+                    class="group inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+                    {{ $activeTab === 'prepared'
+                        ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30 ring-1 ring-blue-400'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400' }}">
+                    <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
-                    Prepared
-                    <span class="ml-2 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'prepared' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' : 'bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-gray-400' }}">
+                    <span>Prepared</span>
+                    <span class="px-2 py-0.5 text-[11px] font-bold rounded-full transition-colors
+                        {{ $activeTab === 'prepared'
+                            ? 'bg-white/25 text-white'
+                            : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 group-hover:bg-blue-100 group-hover:text-blue-700' }}">
                         {{ $tabCounts['prepared'] ?? 0 }}
                     </span>
                 </button>
 
                 <!-- Cleaning -->
-                <button wire:click="setTab('cleaning')" class="px-4 py-2 text-sm font-medium transition-all duration-200 {{ $activeTab === 'cleaning' ? 'border-b-2 border-yellow-500 text-yellow-600 dark:text-yellow-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200' }}">
-                    <svg class="inline w-4 h-4 mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button wire:click="setTab('cleaning')"
+                    class="group inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+                    {{ $activeTab === 'cleaning'
+                        ? 'bg-yellow-500 text-white shadow-lg shadow-yellow-500/30 ring-1 ring-yellow-400'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 hover:text-yellow-600 dark:hover:text-yellow-400' }}">
+                    <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 8H9L8 4z"></path>
                     </svg>
-                    Cleaning
-                    <span class="ml-2 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'cleaning' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300' : 'bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-gray-400' }}">
+                    <span>Cleaning</span>
+                    <span class="px-2 py-0.5 text-[11px] font-bold rounded-full transition-colors
+                        {{ $activeTab === 'cleaning'
+                            ? 'bg-white/25 text-white'
+                            : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 group-hover:bg-yellow-100 group-hover:text-yellow-700' }}">
                         {{ $tabCounts['cleaning'] ?? 0 }}
                     </span>
                 </button>
 
                 <!-- Stand By -->
-                <button wire:click="setTab('stand_by')" class="px-4 py-2 text-sm font-medium transition-all duration-200 {{ $activeTab === 'stand_by' ? 'border-b-2 border-purple-500 text-purple-600 dark:text-purple-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200' }}">
-                    <svg class="inline w-4 h-4 mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button wire:click="setTab('stand_by')"
+                    class="group inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+                    {{ $activeTab === 'stand_by'
+                        ? 'bg-purple-500 text-white shadow-lg shadow-purple-500/30 ring-1 ring-purple-400'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-400' }}">
+                    <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
-                    Stand By
-                    <span class="ml-2 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'stand_by' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' : 'bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-gray-400' }}">
+                    <span>Stand By</span>
+                    <span class="px-2 py-0.5 text-[11px] font-bold rounded-full transition-colors
+                        {{ $activeTab === 'stand_by'
+                            ? 'bg-white/25 text-white'
+                            : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 group-hover:bg-purple-100 group-hover:text-purple-700' }}">
                         {{ $tabCounts['stand_by'] ?? 0 }}
                     </span>
                 </button>
 
                 <!-- Disposed -->
-                <button wire:click="setTab('disposed')" class="px-4 py-2 text-sm font-medium transition-all duration-200 {{ $activeTab === 'disposed' ? 'border-b-2 border-gray-500 text-gray-600 dark:text-gray-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200' }}">
-                    <svg class="inline w-4 h-4 mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button wire:click="setTab('disposed')"
+                    class="group inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+                    {{ $activeTab === 'disposed'
+                        ? 'bg-zinc-600 text-white shadow-lg shadow-zinc-500/30 ring-1 ring-zinc-400'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 dark:hover:text-zinc-200' }}">
+                    <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                     </svg>
-                    Disposed
-                    <span class="ml-2 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'disposed' ? 'bg-gray-200 text-gray-800 dark:bg-gray-800 dark:text-gray-300' : 'bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-gray-400' }}">
+                    <span>Disposed</span>
+                    <span class="px-2 py-0.5 text-[11px] font-bold rounded-full transition-colors
+                        {{ $activeTab === 'disposed'
+                            ? 'bg-white/25 text-white'
+                            : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 group-hover:bg-zinc-300 group-hover:text-zinc-800' }}">
                         {{ $tabCounts['disposed'] ?? 0 }}
                     </span>
                 </button>
 
                 <!-- In Use -->
-                <button wire:click="setTab('in_use')" class="px-4 py-2 text-sm font-medium transition-all duration-200 {{ $activeTab === 'in_use' ? 'border-b-2 border-green-500 text-green-600 dark:text-green-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200' }}">
-                    <svg class="inline w-4 h-4 mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button wire:click="setTab('in_use')"
+                    class="group inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+                    {{ $activeTab === 'in_use'
+                        ? 'bg-green-500 text-white shadow-lg shadow-green-500/30 ring-1 ring-green-400'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-green-50 dark:hover:bg-green-900/20 hover:text-green-600 dark:hover:text-green-400' }}">
+                    <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
-                    In Use
-                    <span class="ml-2 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'in_use' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300' : 'bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-gray-400' }}">
+                    <span>In Use</span>
+                    <span class="px-2 py-0.5 text-[11px] font-bold rounded-full transition-colors
+                        {{ $activeTab === 'in_use'
+                            ? 'bg-white/25 text-white'
+                            : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 group-hover:bg-green-100 group-hover:text-green-700' }}">
                         {{ $tabCounts['in_use'] ?? 0 }}
                     </span>
                 </button>
 
                 <!-- All -->
-                <button wire:click="setTab('all')" class="px-4 py-2 text-sm font-medium transition-all duration-200 {{ $activeTab === 'all' ? 'border-b-2 border-blue-500 text-blue-600 dark:text-blue-400' : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200' }}">
-                    <svg class="inline w-4 h-4 mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button wire:click="setTab('all')"
+                    class="group inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+                    {{ $activeTab === 'all'
+                        ? 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-lg shadow-blue-500/30 ring-1 ring-blue-400'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400' }}">
+                    <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
                     </svg>
-                    All
-                    <span class="ml-2 px-2 py-0.5 text-xs rounded-full {{ $activeTab === 'all' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' : 'bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-gray-400' }}">
+                    <span>All</span>
+                    <span class="px-2 py-0.5 text-[11px] font-bold rounded-full transition-colors
+                        {{ $activeTab === 'all'
+                            ? 'bg-white/25 text-white'
+                            : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 group-hover:bg-blue-100 group-hover:text-blue-700' }}">
                         {{ $tabCounts['all'] ?? 0 }}
                     </span>
                 </button>
+
             </div>
         </div>
     </div>
 
-    <!-- Stencil Table -->
-    <flux:card class="p-6 h-full shadow-lg hover:shadow-xl transition-shadow duration-300">
-        <div class="overflow-x-auto">
-            <table class="w-full">
-                <thead>
-                    <tr class="bg-zinc-50 dark:bg-zinc-800/50">
-                        <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Register No</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Customer</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Rack Number</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Status</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Line Name</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Count</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Last Update</th>
-                        <th class="px-4 py-3 text-right text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Actions</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-700">
-                    @forelse($stencils as $stencil)
-                    <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
-                        <td class="px-4 py-3">
-                            <div class="flex items-center gap-3">
-                                <div>
-                                    <span class="text-sm font-semibold text-zinc-800 dark:text-white block">
-                                        {{ $stencil->register_no }}
-                                    </span>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
-                            {{ $stencil->customer ?? '-' }}
-                        </td>
-                        <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
-                            {{ $stencil->rack_number ?? '-' }}
-                        </td>
-                        <td class="px-4 py-3">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $this->getStatusColorClass($stencil->status) }}">
-                                {{ $stencil->status }}
-                            </span>
-                        </td>
-                        <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
-                            {{ $stencil->line_name ?? '-' }}
-                        </td>
-                        <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
-                            {{ $stencil->count_stencil ?? '-' }}
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="text-sm">
-                                <div>{{ $stencil->employee->name ?? '-' }}</div>
-                                <div class="text-xs text-zinc-500">{{ $stencil->updated_at ? $stencil->updated_at->format('d M Y H:i') : '-' }}</div>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3 text-right">
-                            <div class="flex items-center justify-end gap-1">
-                                @can('view stencil')
-                                <flux:tooltip content="View Activity Log" position="bottom">
-                                    <flux:button 
-                                        wire:click="viewActivity({{ $stencil->id }})"
-                                        size="sm"
-                                        icon="document-text"
-                                        variant="primary"
-                                        class="!p-2 !bg-purple-600 hover:!bg-purple-700"
-                                    />
-                                </flux:tooltip>
-                                @endcan
-                                
-                                @can('edit stencil')
-                                <flux:tooltip content="Edit Stencil" position="bottom">
-                                    <flux:button 
-                                        wire:navigate
-                                        href="{{ route('mtc.stencil.edit', $stencil->id) }}"
-                                        size="sm"
-                                        icon="pencil-square"
-                                        variant="primary"
-                                        class="!p-2 !bg-blue-600 hover:!bg-blue-700"
-                                    />
-                                </flux:tooltip>
-                                
-                                <flux:tooltip content="Update Status" position="bottom">
-                                    <flux:button 
-                                        wire:navigate
-                                        href="{{ route('mtc.stencil.update-status', $stencil->id) }}"
-                                        size="sm"
-                                        icon="arrow-path"
-                                        variant="primary"
-                                        class="!p-2 !bg-yellow-600 hover:!bg-yellow-700"
-                                    />
-                                </flux:tooltip>
-                                @endcan
-                                
-                                @can('delete stencil')
-                                <flux:tooltip content="Delete Stencil" position="bottom">
-                                    <flux:button 
-                                        wire:click="confirmDelete({{ $stencil->id }})"
-                                        x-on:click="$dispatch('open-modal', 'delete-stencil-modal')"
-                                        size="sm"
-                                        icon="trash"
-                                        variant="danger"
-                                        class="!p-2"
-                                    />
-                                </flux:tooltip>
-                                @endcan
-                            </div>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="8" class="px-4 py-12 text-center">
-                            <div class="flex flex-col items-center gap-3">
-                                <div class="w-20 h-20 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
-                                    <flux:icon name="document-magnifying-glass" class="w-10 h-10 text-zinc-400 dark:text-zinc-500" />
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-medium text-zinc-900 dark:text-white mb-1">
-                                        No stencil records found
-                                    </h3>
-                                    <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-4">
-                                        {{ $search ? 'Try adjusting your search query' : 'Get started by creating a new stencil' }}
-                                    </p>
-                                </div>
-                                @if($search)
-                                    <flux:button wire:click="$set('search', '')" size="sm">
-                                        Clear Search
-                                    </flux:button>
-                                @else
-                                    @can('create stencil')
-                                    <flux:button 
-                                        variant="primary" 
-                                        size="sm"
-                                        wire:navigate
-                                        href="{{ route('mtc.stencil.create') }}"
-                                    >
-                                        Add Your First Stencil
-                                    </flux:button>
-                                    @endcan
-                                @endif
-                            </div>
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+    <!-- ==================== STENCIL TABLE ==================== -->
+    <flux:card class="p-0 mt-4 shadow-lg flex flex-col overflow-hidden">
 
-        @if($stencils->hasPages())
-        <div class="p-4 border-t border-zinc-200 dark:border-zinc-700">
-            {{ $stencils->links() }}
-        </div>
-        @endif
-    </flux:card>
+        {{-- ===== HEADER BERWARNA ===== --}}
+        <div class="relative px-6 py-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 overflow-hidden">
+            <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"></div>
+            <div class="absolute -right-2 -bottom-8 w-16 h-16 rounded-full bg-white/10"></div>
 
-    <!-- MODAL ACTIVITY LOG -->
-    <flux:modal wire:model="showActivityModal" class="w-full max-w-5xl">
-        <div class="flex flex-col" style="height: auto; max-height: 85vh; overflow: hidden;">
-            <!-- Modal Header -->
-            <div class="flex justify-between items-center px-6 py-4 border-b border-zinc-200 dark:border-zinc-700 flex-shrink-0">
-                <div>
-                    <h2 class="text-xl font-bold text-zinc-800 dark:text-white">
-                        Activity Log
-                    </h2>
-                    @if($selectedStencilForActivity)
-                    <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-                        Stencil: <span class="font-semibold">{{ $selectedStencilForActivity->register_no }}</span>
-                        @if($selectedStencilForActivity->customer) | Customer: <span class="font-semibold">{{ $selectedStencilForActivity->customer }}</span> @endif
-                    </p>
+            <div class="relative flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white">
+                            <path fill-rule="evenodd" d="M3 6a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3V6ZM3 15.75a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2.25Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3v-2.25Z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-white/70 uppercase tracking-wider font-semibold">Management</div>
+                        <div class="text-base font-bold text-white leading-tight">Stencil List</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    @if($search)
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5">
+                                <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd" />
+                            </svg>
+                            {{ $search }}
+                        </span>
+                    @else
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                            All Stencils
+                        </span>
                     @endif
+
+                    <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-semibold">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5">
+                            <path fill-rule="evenodd" d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z" clip-rule="evenodd" />
+                        </svg>
+                        {{ $stencils->total() }} total
+                    </span>
                 </div>
             </div>
+        </div>
 
-            @if($selectedStencilForActivity)
-            @php
-                // PERBAIKAN: Cek apakah $activities ada dan merupakan object
-                $activitiesData = isset($activities) && $activities instanceof \Illuminate\Pagination\LengthAwarePaginator 
-                    ? $activities 
-                    : collect();
-                $totalRecords = $activitiesData->total() ?? 0;
-                $lastPage = $activitiesData->lastPage() ?? 1;
-                
-                // Load users untuk relasi created_by/updated_by
-                $allUsers = \App\Models\User::all()->keyBy('id');
-                $allEmployees = \App\Models\HR\Employee::all()->keyBy('id');
-            @endphp
-            
-            <div class="flex-1 overflow-y-auto p-6">
-                @if($totalRecords > 0)
-                    <div class="space-y-4">
-                        <!-- Legend Badges -->
-                        <div class="flex gap-2 mb-2">
-                            <span class="px-2 py-1 rounded-full text-white font-bold bg-red-600 text-xs">Old Value</span>
-                            <span class="px-2 py-1 rounded-full text-white font-bold bg-green-600 text-xs">New Value</span>
-                        </div>
-
-                        <div class="space-y-2">
-                            @foreach($activitiesData as $index => $activity)
-                                @php
-                                    // PERBAIKAN: Cek apakah attribute_changes ada dan valid
-                                    $attributeChanges = [];
-                                    if (isset($activity->attribute_changes)) {
-                                        $attributeChanges = is_string($activity->attribute_changes) 
-                                            ? json_decode($activity->attribute_changes, true) 
-                                            : ($activity->attribute_changes ?? []);
-                                    }
-                                    
-                                    $old = $attributeChanges['old'] ?? [];
-                                    $new = $attributeChanges['attributes'] ?? [];
-                                    
-                                    // PERBAIKAN: Cek properti sebagai fallback
-                                    if (empty($old) && empty($new) && isset($activity->properties)) {
-                                        $props = is_string($activity->properties) 
-                                            ? json_decode($activity->properties, true) 
-                                            : ($activity->properties ?? []);
-                                        $old = $props['old'] ?? [];
-                                        $new = $props['attributes'] ?? [];
-                                    }
-                                    
-                                    $changes = [];
-                                    if ($activity->event == 'created') {
-                                        foreach ($new as $key => $val) {
-                                            if (!in_array($key, ['created_by', 'updated_by', 'id', 'created_at', 'updated_at'])) {
-                                                // PERBAIKAN: Pastikan $val bukan array
-                                                $changes[$key] = ['old' => null, 'new' => is_array($val) ? json_encode($val) : $val];
-                                            }
-                                        }
-                                    } elseif ($activity->event == 'updated') {
-                                        foreach ($new as $key => $val) {
-                                            $oldVal = $old[$key] ?? null;
-                                            // PERBAIKAN: Pastikan nilai bukan array
-                                            if ($oldVal !== $val && !in_array($key, ['created_by', 'updated_by', 'id', 'created_at', 'updated_at'])) {
-                                                $changes[$key] = [
-                                                    'old' => is_array($oldVal) ? json_encode($oldVal) : $oldVal,
-                                                    'new' => is_array($val) ? json_encode($val) : $val
-                                                ];
-                                            }
-                                        }
-                                    } elseif ($activity->event == 'deleted') {
-                                        foreach ($old as $key => $val) {
-                                            if (!in_array($key, ['created_by', 'updated_by', 'id', 'created_at', 'updated_at'])) {
-                                                $changes[$key] = ['old' => is_array($val) ? json_encode($val) : $val, 'new' => null];
-                                            }
-                                        }
-                                    }
-                                    
-                                    $isFirst = $loop->first;
-                                @endphp
-                                
-                                @if(!empty($changes))
-                                <div x-data="{ open: {{ $isFirst ? 'true' : 'false' }} }" class="border rounded-lg shadow-sm bg-white dark:bg-zinc-900">
-                                    <button type="button"
-                                            @click="open = !open"
-                                            class="w-full flex justify-between items-center px-4 py-3 text-left font-medium bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 rounded-t-lg">
-                                        <div class="flex items-center gap-2 flex-wrap">
-                                            @if($activity->event == 'created')
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
-                                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                                                    </svg>
-                                                    CREATED
-                                                </span>
-                                            @elseif($activity->event == 'updated')
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
-                                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                                                    </svg>
-                                                    UPDATED
-                                                </span>
-                                            @elseif($activity->event == 'deleted')
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
-                                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                                    </svg>
-                                                    DELETED
-                                                </span>
-                                            @endif
-                                            <strong class="text-sm text-zinc-800 dark:text-zinc-200">{{ $activity->causer?->name ?? 'System' }}</strong>
-                                            <span class="text-xs text-zinc-500">{{ $activity->created_at ? $activity->created_at->format('d M Y H:i:s') : '-' }}</span>
-                                        </div>
-                                        <svg :class="{ 'rotate-180': open }"
-                                            class="w-4 h-4 transform transition-transform text-zinc-500"
-                                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                                        </svg>
-                                    </button>
-
-                                    <div x-show="open" x-transition class="p-4 space-y-2">
-                                        @foreach ($changes as $field => $change)
-                                            @php
-                                                $oldValue = $change['old'];
-                                                $newValue = $change['new'];
-                                                $fieldName = ucfirst(str_replace('_', ' ', $field));
-                                                
-                                                // Format untuk field nik (employee)
-                                                if ($field === 'nik') {
-                                                    if (!empty($oldValue)) {
-                                                        $employee = $allEmployees[$oldValue] ?? null;
-                                                        $oldValue = $employee ? $employee->name . ' (' . $employee->nik . ')' : $oldValue;
-                                                    }
-                                                    if (!empty($newValue)) {
-                                                        $employee = $allEmployees[$newValue] ?? null;
-                                                        $newValue = $employee ? $employee->name . ' (' . $employee->nik . ')' : $newValue;
-                                                    }
-                                                }
-                                                
-                                                // Format untuk user relation
-                                                if (in_array($field, ['created_by', 'updated_by'])) {
-                                                    if (is_numeric($oldValue)) {
-                                                        $oldValue = $allUsers[$oldValue]?->name ?? $oldValue;
-                                                    }
-                                                    if (is_numeric($newValue)) {
-                                                        $newValue = $allUsers[$newValue]?->name ?? $newValue;
-                                                    }
-                                                }
-                                                
-                                                // PERBAIKAN: Pastikan nilai bisa dicetak (bukan array)
-                                                if (is_array($oldValue)) {
-                                                    $oldValue = json_encode($oldValue);
-                                                }
-                                                if (is_array($newValue)) {
-                                                    $newValue = json_encode($newValue);
-                                                }
-                                                
-                                                $displayOld = !empty($oldValue) && $oldValue !== null ? $oldValue : '-';
-                                                $displayNew = !empty($newValue) && $newValue !== null ? $newValue : '-';
-                                            @endphp
-
-                                            <div class="text-sm flex items-center gap-2 flex-wrap">
-                                                <span class="font-semibold min-w-[100px]">{{ $fieldName }}:</span>
-                                                <div class="flex items-center gap-2 flex-wrap">
-                                                    @if($activity->event == 'created')
-                                                        <span class="px-2 py-0.5 rounded-full text-white font-bold bg-green-600 text-xs">
-                                                            {{ $displayNew }}
-                                                        </span>
-                                                    @elseif($activity->event == 'deleted')
-                                                        <span class="px-2 py-0.5 rounded-full text-white font-bold bg-red-600 text-xs">
-                                                            {{ $displayOld }}
-                                                        </span>
-                                                    @else
-                                                        <span class="px-2 py-0.5 rounded-full text-white font-bold bg-red-600 line-through text-xs">
-                                                            {{ $displayOld }}
-                                                        </span>
-                                                        <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                                                        </svg>
-                                                        <span class="px-2 py-0.5 rounded-full text-white font-bold bg-green-600 text-xs">
-                                                            {{ $displayNew }}
-                                                        </span>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    </div>
+        {{-- ===== BODY ===== --}}
+        <div class="p-6 flex flex-col flex-1">
+            <div class="overflow-x-auto flex-1">
+                <table class="w-full" style="min-width: 1100px; white-space: nowrap;">
+                    <thead>
+                        <tr class="bg-zinc-50 dark:bg-zinc-800/50">
+                            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" style="min-width: 160px;">Register No</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" style="min-width: 160px;">Customer</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" style="min-width: 120px;">Rack Number</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" style="min-width: 130px;">Status</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" style="min-width: 120px;">Line Name</th>
+                            <th class="px-4 py-3 text-center text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" style="min-width: 90px;">Count</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" style="min-width: 180px;">Last Update</th>
+                            <th class="px-4 py-3 text-center text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider" style="min-width: 200px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-200 dark:divide-zinc-700">
+                        @forelse($stencils as $stencil)
+                        <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors" wire:key="stencil-{{ $stencil->id }}">
+                            <td class="px-4 py-3">
+                                <span class="text-sm font-semibold text-zinc-800 dark:text-white block">
+                                    {{ $stencil->register_no }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
+                                {{ $stencil->customer ?? '-' }}
+                            </td>
+                            <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
+                                {{ $stencil->rack_number ?? '-' }}
+                            </td>
+                            <td class="px-4 py-3">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $this->getStatusColorClass($stencil->status) }}">
+                                    {{ $stencil->status }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300">
+                                {{ $stencil->line_name ?? '-' }}
+                            </td>
+                            <td class="px-4 py-3 text-sm text-zinc-700 dark:text-zinc-300 text-center">
+                                {{ $stencil->count_stencil ?? '-' }}
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="text-sm">
+                                    <div class="text-zinc-700 dark:text-zinc-300">{{ $stencil->employee->name ?? '-' }}</div>
+                                    <div class="text-xs text-zinc-500">{{ $stencil->updated_at ? $stencil->updated_at->format('d M Y H:i') : '-' }}</div>
                                 </div>
-                                @endif
-                            @endforeach
-                        </div>
-                        
-                        <!-- Pagination -->
-                        @if($lastPage > 1)
-                        <div class="flex justify-between items-center mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-700">
-                            <div class="text-sm text-zinc-500 dark:text-zinc-400">
-                                Showing {{ $activitiesData->firstItem() }} to {{ $activitiesData->lastItem() }} of {{ $totalRecords }} records
-                            </div>
-                            <div class="flex gap-2">
-                                <flux:button wire:click="setActivityPage({{ $activityPage - 1 }})" size="sm" variant="outline" :disabled="$activityPage <= 1" class="!px-3">Previous</flux:button>
-                                @for($i = 1; $i <= $lastPage; $i++)
-                                    @if($i == $activityPage)
-                                        <flux:button size="sm" variant="primary" class="!px-3">{{ $i }}</flux:button>
-                                    @elseif($i == 1 || $i == $lastPage || ($i >= $activityPage - 1 && $i <= $activityPage + 1))
-                                        <flux:button wire:click="setActivityPage({{ $i }})" size="sm" variant="outline" class="!px-3">{{ $i }}</flux:button>
-                                    @elseif($i == $activityPage - 2 || $i == $activityPage + 2)
-                                        <span class="px-2 py-1 text-sm text-zinc-500 dark:text-zinc-400">...</span>
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <div class="flex items-center justify-center gap-1" style="flex-wrap: nowrap;">
+                                    @can('view stencil')
+                                    <flux:tooltip content="View Activity Log" position="top">
+                                        <flux:button
+                                            wire:click="viewActivity({{ $stencil->id }})"
+                                            size="sm"
+                                            icon="document-text"
+                                            variant="primary"
+                                            color="purple"
+                                            class="!p-2 flex-shrink-0"
+                                        />
+                                    </flux:tooltip>
+                                    @endcan
+
+                                    @can('edit stencil')
+                                    <flux:tooltip content="Edit Stencil" position="top">
+                                        <flux:button
+                                            wire:navigate
+                                            href="{{ route('mtc.stencil.edit', $stencil->id) }}"
+                                            size="sm"
+                                            icon="pencil-square"
+                                            variant="primary"
+                                            color="blue"
+                                            class="!p-2 flex-shrink-0"
+                                        />
+                                    </flux:tooltip>
+
+                                    <flux:tooltip content="Update Status" position="top">
+                                        <flux:button
+                                            wire:navigate
+                                            href="{{ route('mtc.stencil.update-status', $stencil->id) }}"
+                                            size="sm"
+                                            icon="arrow-path"
+                                            variant="primary"
+                                            color="yellow"
+                                            class="!p-2 flex-shrink-0"
+                                        />
+                                    </flux:tooltip>
+                                    @endcan
+
+                                    @can('delete stencil')
+                                    <flux:tooltip content="Delete Stencil" position="top">
+                                        <flux:button
+                                            wire:click="confirmDelete({{ $stencil->id }})"
+                                            x-on:click="$dispatch('open-modal', 'delete-stencil-modal')"
+                                            size="sm"
+                                            icon="trash"
+                                            variant="primary"
+                                            color="red"
+                                            class="!p-2 flex-shrink-0"
+                                        />
+                                    </flux:tooltip>
+                                    @endcan
+                                </div>
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="8" class="px-4 py-8 text-center">
+                                <div class="flex flex-col items-center justify-center gap-2 py-6">
+                                    <div class="w-16 h-16 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+                                        <flux:icon name="document-magnifying-glass" class="w-8 h-8 text-zinc-400 dark:text-zinc-500" />
+                                    </div>
+                                    <div>
+                                        <h3 class="text-base font-medium text-zinc-900 dark:text-white mb-0.5">
+                                            No stencil records found
+                                        </h3>
+                                        <p class="text-sm text-zinc-500 dark:text-zinc-400">
+                                            {{ $search ? 'Try adjusting your search query' : 'Get started by creating a new stencil' }}
+                                        </p>
+                                    </div>
+                                    @if($search)
+                                        <flux:button wire:click="$set('search', '')" size="sm" class="mt-1">
+                                            Clear Search
+                                        </flux:button>
+                                    @else
+                                        @can('create stencil')
+                                        <flux:button
+                                            variant="primary"
+                                            size="sm"
+                                            wire:navigate
+                                            href="{{ route('mtc.stencil.create') }}"
+                                            class="mt-1"
+                                        >
+                                            Add Your First Stencil
+                                        </flux:button>
+                                        @endcan
                                     @endif
-                                @endfor
-                                <flux:button wire:click="setActivityPage({{ $activityPage + 1 }})" size="sm" variant="outline" :disabled="$activityPage >= $lastPage" class="!px-3">Next</flux:button>
-                            </div>
-                        </div>
-                        @endif
-                    </div>
-                @else
-                    <div class="text-center py-12">
-                        <svg class="w-16 h-16 mx-auto text-gray-300 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                        </svg>
-                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">No activity logs found for this stencil</p>
-                    </div>
-                @endif
+                                </div>
+                            </td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            @if($stencils->hasPages())
+            <div class="mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                {{ $stencils->links() }}
             </div>
             @endif
         </div>
-    </flux:modal>
+    </flux:card>
+
+    <!-- ================= MODAL ACTIVITY LOG ================= -->
+    <div x-data="{ open: false }"
+        x-on:open-modal-activity.window="open = true"
+        x-on:close-modal-activity.window="open = false"
+        x-show="open" x-cloak
+        @keydown.escape.window="open = false">
+
+        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40" @click="open = false"></div>
+
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+
+                {{-- ==================== HEADER ==================== --}}
+                <div class="relative overflow-hidden bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-700 px-6 py-5 flex items-center justify-between">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full -ml-12 -mb-12"></div>
+
+                    <div class="relative flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Activity Log</h2>
+                            @if($selectedStencilForActivity)
+                                <p class="text-xs text-purple-100">
+                                    {{ $selectedStencilForActivity->register_no }}
+                                    @if($selectedStencilForActivity->customer)
+                                        · {{ $selectedStencilForActivity->customer }}
+                                    @endif
+                                </p>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-center gap-2">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-semibold">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            {{ now()->startOfWeek()->translatedFormat('d M') }} – {{ now()->startOfWeek()->addDays(5)->translatedFormat('d M Y') }}
+                        </div>
+
+                        <button type="button" @click="open = false"
+                            class="w-9 h-9 rounded-lg bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 text-white flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                {{-- ==================== BODY ==================== --}}
+                <div class="flex-1 overflow-y-auto p-6 bg-zinc-50 dark:bg-zinc-950/30">
+                    @if($selectedStencilForActivity)
+                        @php
+                            $activitiesData = $activities instanceof \Illuminate\Pagination\LengthAwarePaginator
+                                ? $activities
+                                : collect();
+                            $totalRecords = $activitiesData->total() ?? 0;
+                            $lastPage     = $activitiesData->lastPage() ?? 1;
+
+                            $allUsers     = \App\Models\User::all()->keyBy('id');
+                            $allEmployees = \App\Models\HR\Employee::all()->keyBy('id');
+                        @endphp
+
+                        @if($totalRecords > 0)
+                            <div class="space-y-4">
+                                {{-- Legend --}}
+                                <div class="flex items-center gap-2 text-xs">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300 font-semibold">
+                                        <span class="w-2 h-2 rounded-full bg-red-500"></span> Old Value
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300 font-semibold">
+                                        <span class="w-2 h-2 rounded-full bg-green-500"></span> New Value
+                                    </span>
+                                </div>
+
+                                <div class="space-y-2">
+                                    @foreach($activitiesData as $index => $activity)
+                                        @php
+                                            $attributeChanges = [];
+                                            if (isset($activity->attribute_changes)) {
+                                                $attributeChanges = is_string($activity->attribute_changes)
+                                                    ? json_decode($activity->attribute_changes, true)
+                                                    : ($activity->attribute_changes ?? []);
+                                            }
+
+                                            $old = $attributeChanges['old'] ?? [];
+                                            $new = $attributeChanges['attributes'] ?? [];
+
+                                            if (empty($old) && empty($new) && isset($activity->properties)) {
+                                                $props = is_string($activity->properties)
+                                                    ? json_decode($activity->properties, true)
+                                                    : ($activity->properties ?? []);
+                                                $old = $props['old'] ?? [];
+                                                $new = $props['attributes'] ?? [];
+                                            }
+
+                                            $changes = [];
+                                            if ($activity->event == 'created') {
+                                                foreach ($new as $key => $val) {
+                                                    if (!in_array($key, ['created_by', 'updated_by', 'id', 'created_at', 'updated_at'])) {
+                                                        $changes[$key] = ['old' => null, 'new' => is_array($val) ? json_encode($val) : $val];
+                                                    }
+                                                }
+                                            } elseif ($activity->event == 'updated') {
+                                                foreach ($new as $key => $val) {
+                                                    $oldVal = $old[$key] ?? null;
+                                                    if ($oldVal !== $val && !in_array($key, ['created_by', 'updated_by', 'id', 'created_at', 'updated_at'])) {
+                                                        $changes[$key] = [
+                                                            'old' => is_array($oldVal) ? json_encode($oldVal) : $oldVal,
+                                                            'new' => is_array($val) ? json_encode($val) : $val,
+                                                        ];
+                                                    }
+                                                }
+                                            } elseif ($activity->event == 'deleted') {
+                                                foreach ($old as $key => $val) {
+                                                    if (!in_array($key, ['created_by', 'updated_by', 'id', 'created_at', 'updated_at'])) {
+                                                        $changes[$key] = ['old' => is_array($val) ? json_encode($val) : $val, 'new' => null];
+                                                    }
+                                                }
+                                            }
+
+                                            $isFirst = $loop->first;
+                                        @endphp
+
+                                        @if(!empty($changes))
+                                            <div x-data="{ open: {{ $isFirst ? 'true' : 'false' }} }"
+                                                class="border border-zinc-200 dark:border-zinc-700 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow bg-white dark:bg-zinc-900">
+
+                                                <button type="button"
+                                                        @click="open = !open"
+                                                        class="w-full flex justify-between items-center px-4 py-3 text-left font-medium bg-gradient-to-r from-zinc-50 to-zinc-100 hover:from-zinc-100 hover:to-zinc-150 dark:from-zinc-800 dark:to-zinc-800/70 dark:hover:from-zinc-750 dark:hover:to-zinc-800 transition-colors">
+                                                    <div class="flex items-center gap-2 flex-wrap">
+                                                        @if($activity->event == 'created')
+                                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                                                </svg>
+                                                                CREATED
+                                                            </span>
+                                                        @elseif($activity->event == 'updated')
+                                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
+                                                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                                </svg>
+                                                                UPDATED
+                                                            </span>
+                                                        @elseif($activity->event == 'deleted')
+                                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
+                                                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                                </svg>
+                                                                DELETED
+                                                            </span>
+                                                        @endif
+                                                        <strong class="text-sm text-zinc-800 dark:text-zinc-200">
+                                                            {{ $activity->causer?->name ?? 'System' }}
+                                                        </strong>
+                                                        <span class="text-xs text-zinc-500 dark:text-zinc-400">
+                                                            {{ $activity->created_at ? $activity->created_at->format('d M Y H:i:s') : '-' }}
+                                                        </span>
+                                                    </div>
+                                                    <svg :class="{ 'rotate-180': open }"
+                                                        class="w-4 h-4 transform transition-transform text-zinc-500 flex-shrink-0"
+                                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                                    </svg>
+                                                </button>
+
+                                                <div x-show="open" x-transition class="p-4 space-y-2 border-t border-zinc-100 dark:border-zinc-800">
+                                                    @foreach ($changes as $field => $change)
+                                                        @php
+                                                            $oldValue = $change['old'];
+                                                            $newValue = $change['new'];
+                                                            $fieldName = ucfirst(str_replace('_', ' ', $field));
+
+                                                            if ($field === 'nik') {
+                                                                if (!empty($oldValue)) {
+                                                                    $employee = $allEmployees[$oldValue] ?? null;
+                                                                    $oldValue = $employee ? $employee->name . ' (' . $employee->nik . ')' : $oldValue;
+                                                                }
+                                                                if (!empty($newValue)) {
+                                                                    $employee = $allEmployees[$newValue] ?? null;
+                                                                    $newValue = $employee ? $employee->name . ' (' . $employee->nik . ')' : $newValue;
+                                                                }
+                                                            }
+
+                                                            if (in_array($field, ['created_by', 'updated_by'])) {
+                                                                if (is_numeric($oldValue)) { $oldValue = $allUsers[$oldValue]?->name ?? $oldValue; }
+                                                                if (is_numeric($newValue)) { $newValue = $allUsers[$newValue]?->name ?? $newValue; }
+                                                            }
+
+                                                            if (is_array($oldValue)) { $oldValue = json_encode($oldValue); }
+                                                            if (is_array($newValue)) { $newValue = json_encode($newValue); }
+
+                                                            $displayOld = !empty($oldValue) && $oldValue !== null ? $oldValue : '-';
+                                                            $displayNew = !empty($newValue) && $newValue !== null ? $newValue : '-';
+                                                        @endphp
+
+                                                        <div class="text-sm flex items-center gap-2 flex-wrap">
+                                                            <span class="font-semibold min-w-[100px] text-zinc-700 dark:text-zinc-300">
+                                                                {{ $fieldName }}:
+                                                            </span>
+                                                            <div class="flex items-center gap-2 flex-wrap">
+                                                                @if($activity->event == 'created')
+                                                                    <span class="px-2 py-0.5 rounded-full text-white font-semibold bg-green-600 text-xs">
+                                                                        {{ $displayNew }}
+                                                                    </span>
+                                                                @elseif($activity->event == 'deleted')
+                                                                    <span class="px-2 py-0.5 rounded-full text-white font-semibold bg-red-600 text-xs">
+                                                                        {{ $displayOld }}
+                                                                    </span>
+                                                                @else
+                                                                    <span class="px-2 py-0.5 rounded-full text-white font-semibold bg-red-600 line-through text-xs">
+                                                                        {{ $displayOld }}
+                                                                    </span>
+                                                                    <svg class="w-3 h-3 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                                                    </svg>
+                                                                    <span class="px-2 py-0.5 rounded-full text-white font-semibold bg-green-600 text-xs">
+                                                                        {{ $displayNew }}
+                                                                    </span>
+                                                                @endif
+                                                            </div>
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+
+                                {{-- Pagination --}}
+                                @if($lastPage > 1)
+                                    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                                        <div class="text-xs text-zinc-500 dark:text-zinc-400">
+                                            Showing <span class="font-semibold">{{ $activitiesData->firstItem() }}</span>
+                                            to <span class="font-semibold">{{ $activitiesData->lastItem() }}</span>
+                                            of <span class="font-semibold">{{ $totalRecords }}</span> records
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            <button wire:click="setActivityPage({{ $activityPage - 1 }})"
+                                                    @disabled($activityPage <= 1)
+                                                    class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                                                Previous
+                                            </button>
+                                            @for($i = 1; $i <= $lastPage; $i++)
+                                                @if($i == $activityPage)
+                                                    <button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-purple-600 text-white shadow-sm">{{ $i }}</button>
+                                                @elseif($i == 1 || $i == $lastPage || ($i >= $activityPage - 1 && $i <= $activityPage + 1))
+                                                    <button wire:click="setActivityPage({{ $i }})"
+                                                            class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors">
+                                                        {{ $i }}
+                                                    </button>
+                                                @elseif($i == $activityPage - 2 || $i == $activityPage + 2)
+                                                    <span class="px-1 text-xs text-zinc-400">...</span>
+                                                @endif
+                                            @endfor
+                                            <button wire:click="setActivityPage({{ $activityPage + 1 }})"
+                                                    @disabled($activityPage >= $lastPage)
+                                                    class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                                                Next
+                                            </button>
+                                        </div>
+                                    </div>
+                                @endif
+                            </div>
+                        @else
+                            <div class="text-center py-12">
+                                <div class="w-20 h-20 mx-auto rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mb-4">
+                                    <svg class="w-10 h-10 text-zinc-400 dark:text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-base font-semibold text-zinc-800 dark:text-white mb-1">
+                                    Tidak ada activity log
+                                </h3>
+                                <p class="text-sm text-zinc-500 dark:text-zinc-400">
+                                    Belum ada aktivitas untuk stencil ini pada minggu ini (Senin–Sabtu).
+                                </p>
+                            </div>
+                        @endif
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL DELETE STENCIL -->
     <div x-data="{ open: false, stencilId: null }" 

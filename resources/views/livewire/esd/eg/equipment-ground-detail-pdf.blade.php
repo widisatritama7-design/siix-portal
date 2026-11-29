@@ -120,17 +120,20 @@
             white-space: normal;
         }
         
-        .col-no { width: 3%; }
-        .col-machine { width: 12%; }
-        .col-area { width: 8%; }
-        .col-location { width: 8%; }
-        .col-ohm { width: 8%; }
-        .col-judge-ohm { width: 5%; }
-        .col-volts { width: 8%; }
-        .col-judge-volts { width: 5%; }
-        .col-remarks { width: 10%; }
-        .col-date { width: 8%; }
-        .col-next-date { width: 8%; }
+        /* ==== Column widths (total 14 columns = 100%) ==== */
+        .col-no { width: 2%; }
+        .col-machine { width: 10%; }
+        .col-area { width: 7%; }
+        .col-location { width: 7%; }
+        .col-ohm { width: 6%; }
+        .col-judge-ohm { width: 4%; }
+        .col-volts { width: 6%; }
+        .col-judge-volts { width: 4%; }
+        .col-eg31 { width: 5%; }
+        .col-eg32 { width: 5%; }
+        .col-remarks { width: 8%; }
+        .col-date { width: 9%; }
+        .col-next-date { width: 9%; }
         .col-checked { width: 8%; }
         
         @page {
@@ -181,12 +184,6 @@
                                 <td>Print Date</td>
                                 <td>: {{ $generated_at }}</td>
                             </tr>
-                            @if(!empty($machine_names))
-                            <tr>
-                                <td style="width: 100px;">Machine Filter</td>
-                                <td colspan="3">: {{ implode(', ', $machine_names) }}</td>
-                            </tr>
-                            @endif
                             @if($date_from || $date_until)
                             <tr>
                                 <td>Date Range</td>
@@ -232,11 +229,15 @@
                     </td>
                 </tr>
             </table>
-            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #ddd; font-size: 8pt; text-align: left;">
-                <strong>STANDARD OF ESD EQUIPMENT GROUND</strong><br>
-                <div style="margin-top: 5px; font-size: 7.5pt;">
-                    <div>• Measurement Ohm: Standard: &lt; 1.0 Ohm</div>
-                    <div>• Measurement Volts: Standard: &lt; 2.0 Volts</div>
+            <div style="margin-top: 10px; padding: 6px 8px; background: #e8f0fe; border-radius: 4px; font-size: 7.5pt; text-align: left; border-top: 1px solid #ddd;">
+                <strong>STANDARD OF ESD EQUIPMENT GROUND :</strong>
+                <div style="margin-top: 4px;">
+                    <div>• Resistance (Point To Ground) : &lt; 1.0 Ohm</div>
+                    <div>• Static Voltage (EOS) : &lt; 2.0 Volts</div>
+                    <div style="margin-top: 3px;"><strong>• (EG-3) Visual Inspection Checklist</strong></div>
+                    <div style="padding-left: 12px;">(EG-3.1) Grounding cable installed on equipment/machine</div>
+                    <div style="padding-left: 12px;">(EG-3.2) Grounding terminal in good condition</div>
+                    <div>• Frequency : Start of Shift (Shift 1: 07:00 - 09:00 | Shift 2: 15:00 - 17:00 | Shift 3: 23:00 - 01:00)</div>
                 </div>
             </div>
         </div>
@@ -252,6 +253,8 @@
                     <th class="col-judge-ohm">Judg</th>
                     <th class="col-volts">Volts Result</th>
                     <th class="col-judge-volts">Judg</th>
+                    <th class="col-eg31">EG-3.1</th>
+                    <th class="col-eg32">EG-3.2</th>
                     <th class="col-remarks">Remarks</th>
                     <th class="col-date">Date</th>
                     <th class="col-next-date">Next Date</th>
@@ -277,14 +280,24 @@
                             {{ $detail->judgement_volts ?? '-' }}
                         </span>
                     </td>
+                    <td class="text-center">
+                        <span class="{{ $detail->eg_3_1 ? 'badge-ok' : 'badge-ng' }}">
+                            {{ $detail->eg_3_1 ? 'YES' : 'NO' }}
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <span class="{{ $detail->eg_3_2 ? 'badge-ok' : 'badge-ng' }}">
+                            {{ $detail->eg_3_2 ? 'YES' : 'NO' }}
+                        </span>
+                    </td>
                     <td class="wrap-text">{{ $detail->remarks ?? '-' }}</td>
-                    <td class="text-center">{{ $detail->created_at ? $detail->created_at->format('d M Y') : '-' }}</td>
-                    <td class="text-center">{{ $detail->next_date ? \Carbon\Carbon::parse($detail->next_date)->format('d M Y') : '-' }}</td>
+                    <td class="text-center">{{ $detail->created_at ? $detail->created_at->format('d M Y H:i:s') : '-' }}</td>
+                    <td class="text-center">{{ $detail->next_date ? \Carbon\Carbon::parse($detail->next_date)->format('d M Y H:i:s') : '-' }}</td>
                     <td class="wrap-text">{{ $detail->creator->name ?? 'N/A' }}</td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="12" class="text-center" style="padding: 20px;">
+                    <td colspan="14" class="text-center" style="padding: 20px;">
                         No data found for the selected filters.
                     </td>
                 </tr>

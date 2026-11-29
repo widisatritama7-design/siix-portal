@@ -46,7 +46,7 @@ class IonizerDetail extends Model
         'c4_3' => 'boolean',
         'c4_4' => 'boolean',
         'c4_5' => 'boolean',
-        'next_date' => 'date',
+        'next_date' => 'datetime',
     ];
 
     public function ionizer()
