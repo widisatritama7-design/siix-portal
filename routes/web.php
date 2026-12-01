@@ -51,6 +51,10 @@ use App\Livewire\PROD\Patrol\CategoryPatrolManagement;
 use App\Livewire\PROD\Patrol\ResultPatrolForm;
 use App\Livewire\PROD\Patrol\ResultPatrolManagement;
 use App\Livewire\PROD\Patrol\StandardPatrolManagement;
+use App\Livewire\PROD\Tray\MasterLocatorManagement;
+use App\Livewire\PROD\Tray\MasterRackManagement;
+use App\Livewire\PROD\Tray\MasterTrayManagement;
+use App\Livewire\PROD\Tray\TransactionManagement;
 use App\Livewire\PROD\Uniform\MasterUniformManagement;
 use App\Livewire\PROD\Uniform\UniformRequestForm;
 use App\Livewire\PROD\Uniform\UniformRequestIndex;
@@ -87,18 +91,16 @@ use App\Livewire\Ticket\TicketView;
 use App\Livewire\User\Permission\PermissionManagement;
 use App\Livewire\User\Role\RoleManagement;
 use App\Livewire\User\UserManagement;
-use App\Livewire\UTY\DailyReportDashboard;
 use App\Livewire\UTY\DailyReportUtilityManagement;
+use App\Livewire\UTY\FindingAbnormalityManagement;
+use App\Livewire\UTY\ProjectListManagement;
+use App\Livewire\UTY\UtilityDashboard;
 use App\Models\ESD\Locker\UniformTransaction;
 use App\Services\MicrosoftGraphService;
 use App\Services\WhatsAppService;
-use Illuminate\Support\Facades\Route;
-use App\Livewire\PROD\Tray\MasterRackManagement;
-use App\Livewire\PROD\Tray\MasterLocatorManagement;
-use App\Livewire\PROD\Tray\MasterTrayManagement;
-use App\Livewire\PROD\Tray\TransactionManagement;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -294,7 +296,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Utility
     Route::get('/uty/daily-report-utility', DailyReportUtilityManagement::class)->name('uty.daily-report-utility');
-    Route::get('/uty/daily-report-dashboard', DailyReportDashboard::class)->name('uty.daily-report-dashboard');
+    Route::get('/uty/finding-abnormality', FindingAbnormalityManagement::class)->name('uty.finding-abnormality');
+    Route::get('/uty/project-list', ProjectListManagement::class)->name('uty.project-list');
+    Route::get('/uty/dashboard', UtilityDashboard::class)->name('uty.dashboard');
 
 });
 

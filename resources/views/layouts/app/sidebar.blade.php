@@ -209,7 +209,6 @@
         <div class="overlay" :class="{'open': sidebarOpen && isMobile}" @click="closeMobileSidebar"></div>
 
         <!-- Backdrop saat sidebar floating di desktop -->
-        <!-- Backdrop saat sidebar floating di desktop -->
         <div x-show="!isMobile && isHovering && !sidebarPinned"
             x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="opacity-0"
@@ -511,8 +510,8 @@
                         </a>
                         @endcan
                         @can('view daily report utility')
-                        <a href="{{ route('uty.daily-report-dashboard') }}" wire:navigate
-                        class="flex items-center gap-2 px-3 py-2 text-sm rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition-colors {{ request()->routeIs('uty.daily-report-dashboard') ? 'menu-active' : '' }}">
+                        <a href="{{ route('uty.dashboard') }}" wire:navigate
+                        class="flex items-center gap-2 px-3 py-2 text-sm rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition-colors {{ request()->routeIs('uty.dashboard') ? 'menu-active' : '' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge-icon lucide-gauge w-4 h-4">
                                 <path d="m12 14 4-4"/>
                                 <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
@@ -1126,53 +1125,47 @@
                                     </svg>
                                 </button>
 
-                                <!-- Sub-group: Daily Report -->
+                                <!-- Sub-group items: Report & Finding Abnormality -->
                                 <div x-show="((sidebarOpen || isMobile) || (isHovering && !sidebarPinned)) && groups.utilityMonitoring.open"
                                     x-collapse
                                     class="mt-1 relative">
                                     <div class="absolute top-0 bottom-0 w-px bg-zinc-200 dark:bg-zinc-700 left-[20px]"></div>
 
                                     <div class="space-y-1 ml-[24px]">
-                                        <div class="relative w-full">
-                                            <button @click="toggleGroup('dailyReportUtility')"
-                                                    class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
-                                                <div class="flex items-center gap-2">
-                                                    <!-- Icon Daily Report (clipboard) -->
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4">
-                                                        <path fill-rule="evenodd" d="M7.502 6h7.128A3.375 3.375 0 0 1 18 9.375v9.375a3 3 0 0 0 3-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 0 0-.673-.05A3 3 0 0 0 15 1.5h-1.5a3 3 0 0 0-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6ZM13.5 3A1.5 1.5 0 0 0 12 4.5h4.5A1.5 1.5 0 0 0 15 3h-1.5Z" clip-rule="evenodd" />
-                                                        <path fill-rule="evenodd" d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V9.375Zm9.586 4.594a.75.75 0 0 0-1.172-.938l-2.476 3.096-.908-.907a.75.75 0 0 0-1.06 1.06l1.5 1.5a.75.75 0 0 0 1.116-.062l3-3.75Z" clip-rule="evenodd" />
-                                                    </svg>
-                                                    <span x-show="(sidebarOpen || isMobile) || (isHovering && !sidebarPinned)"
-                                                        class="text-sm font-medium text-zinc-700 dark:text-zinc-300 whitespace-nowrap">Daily Report</span>
-                                                </div>
-                                                <svg x-show="(sidebarOpen || isMobile) || (isHovering && !sidebarPinned)"
-                                                    class="w-4 h-4 transition-transform duration-200 text-zinc-500 flex-shrink-0"
-                                                    :class="{'rotate-180': groups.dailyReportUtility.open}"
-                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                                </svg>
-                                            </button>
+                                        <!-- Report (sebelumnya Daily Report Utility) -->
+                                        @can('view daily report utility')
+                                        <a href="{{ route('uty.daily-report-utility') }}" wire:navigate
+                                        class="flex items-center gap-2 px-3 py-2 text-sm rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition-colors {{ request()->routeIs('uty.daily-report-utility') ? 'menu-active' : '' }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4">
+                                                <path fill-rule="evenodd" d="M7.502 6h7.128A3.375 3.375 0 0 1 18 9.375v9.375a3 3 0 0 0 3-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 0 0-.673-.05A3 3 0 0 0 15 1.5h-1.5a3 3 0 0 0-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6ZM13.5 3A1.5 1.5 0 0 0 12 4.5h4.5A1.5 1.5 0 0 0 15 3h-1.5Z" clip-rule="evenodd" />
+                                                <path fill-rule="evenodd" d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V9.375Zm9.586 4.594a.75.75 0 0 0-1.172-.938l-2.476 3.096-.908-.907a.75.75 0 0 0-1.06 1.06l1.5 1.5a.75.75 0 0 0 1.116-.062l3-3.75Z" clip-rule="evenodd" />
+                                            </svg>
+                                            <span class="truncate">Daily Report</span>
+                                        </a>
+                                        @endcan
 
-                                            <!-- Sub-group items: Report -->
-                                            <div x-show="((sidebarOpen || isMobile) || (isHovering && !sidebarPinned)) && groups.dailyReportUtility.open"
-                                                x-collapse
-                                                class="mt-1 relative">
-                                                <div class="absolute top-0 bottom-0 w-px bg-zinc-200 dark:bg-zinc-700 left-[20px]"></div>
+                                        <!-- Finding Abnormality -->
+                                        @can('view finding abnormality')
+                                        <a href="{{ route('uty.finding-abnormality') }}" wire:navigate
+                                        class="flex items-center gap-2 px-3 py-2 text-sm rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition-colors {{ request()->routeIs('uty.finding-abnormality') ? 'menu-active' : '' }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4">
+                                                <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd" />
+                                            </svg>
+                                            <span class="truncate">Finding Abnormality</span>
+                                        </a>
+                                        @endcan
 
-                                                <div class="space-y-1 ml-[24px]">
-                                                    @can('view daily report utility')
-                                                    <a href="{{ route('uty.daily-report-utility') }}" wire:navigate
-                                                    class="flex items-center gap-2 px-3 py-2 text-sm rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition-colors {{ request()->routeIs('uty.daily-report-utility') ? 'menu-active' : '' }}">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4">
-                                                            <path fill-rule="evenodd" d="M7.502 6h7.128A3.375 3.375 0 0 1 18 9.375v9.375a3 3 0 0 0 3-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 0 0-.673-.05A3 3 0 0 0 15 1.5h-1.5a3 3 0 0 0-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6ZM13.5 3A1.5 1.5 0 0 0 12 4.5h4.5A1.5 1.5 0 0 0 15 3h-1.5Z" clip-rule="evenodd" />
-                                                            <path fill-rule="evenodd" d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V9.375Zm9.586 4.594a.75.75 0 0 0-1.172-.938l-2.476 3.096-.908-.907a.75.75 0 0 0-1.06 1.06l1.5 1.5a.75.75 0 0 0 1.116-.062l3-3.75Z" clip-rule="evenodd" />
-                                                        </svg>
-                                                        <span class="truncate">Report</span>
-                                                    </a>
-                                                    @endcan
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <!-- Finding Abnormality -->
+                                        @can('view project list')
+                                        <a href="{{ route('uty.project-list') }}" wire:navigate
+                                        class="flex items-center gap-2 px-3 py-2 text-sm rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition-colors {{ request()->routeIs('uty.project-list') ? 'menu-active' : '' }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4">
+                                                <path d="M19.006 3.705a.75.75 0 1 0-.512-1.41L6 6.838V3a.75.75 0 0 0-.75-.75h-1.5A.75.75 0 0 0 3 3v4.93l-1.006.365a.75.75 0 0 0 .512 1.41l16.5-6Z" />
+                                                <path fill-rule="evenodd" d="M3.019 11.114 18 5.667v3.421l4.006 1.457a.75.75 0 1 1-.512 1.41l-.494-.18v8.475h.75a.75.75 0 0 1 0 1.5H2.25a.75.75 0 0 1 0-1.5H3v-9.129l.019-.007ZM18 20.25v-9.566l1.5.546v9.02H18Zm-9-6a.75.75 0 0 0-.75.75v4.5c0 .414.336.75.75.75h3a.75.75 0 0 0 .75-.75V15a.75.75 0 0 0-.75-.75H9Z" clip-rule="evenodd" />
+                                            </svg>
+                                            <span class="truncate">Project List</span>
+                                        </a>
+                                        @endcan
                                     </div>
                                 </div>
                             </div>
@@ -2795,7 +2788,6 @@
                     lockerMonitoring: { open: false },
                     patrolMonitoring: { open: false },
                     utilityMonitoring: { open: false },
-                    dailyReportUtility: { open: false },
                     // ===== TAMBAHKAN INI =====
                     mtcMonitoring: { open: false },       // Sub Grup 2
                     mtcMonitoringMenu: { open: false },   // Sub Grup 3 - Monitoring
